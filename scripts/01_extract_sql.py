@@ -9,9 +9,14 @@ cur.execute("CREATE TABLE sample_meta (sample_id TEXT, cohort_arm TEXT)")
 cur.execute("CREATE TABLE rna_panel (sample_id TEXT, expr_score_1 REAL, expr_score_2 REAL)")
 cur.execute("CREATE TABLE prot_panel (sample_id TEXT, prot_score_1 REAL)")
 
-meta_rows = [(f"S{i:02d}", "Responder" if i % 2 == 0 else "NonResponder") for i in range(1, 25)]
-rna_rows = [(f"S{i:02d}", 1.4 + 0.3 * (i % 5), -0.6 + 0.2 * (i % 4)) for i in range(1, 25)]
-prot_rows = [(f"S{i:02d}", 0.9 + 0.25 * (i % 5)) for i in range(1, 25)]
+meta_rows, rna_rows, prot_rows = [], [], []
+for i in range(1, 31):
+    is_resp = (i % 2 == 0)
+    arm = "Responder" if is_resp else "NonResponder"
+    shift = 1.4 if is_resp else -1.1
+    meta_rows.append((f"S{i:02d}", arm))
+    rna_rows.append((f"S{i:02d}", round(shift + 0.25 * ((i % 5) - 2), 3), round(-0.3 * shift + 0.15 * ((i % 4) - 1.5), 3)))
+    prot_rows.append((f"S{i:02d}", round(0.85 * shift + 0.2 * ((i % 3) - 1), 3)))
 
 cur.executemany("INSERT INTO sample_meta VALUES (?, ?)", meta_rows)
 cur.executemany("INSERT INTO rna_panel VALUES (?, ?, ?)", rna_rows)
