@@ -8,3 +8,4 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 biocViews:
 Imports: ggplot2, SummarizedExperiment, S4Vectors
+Suggests: testthat (>= 3.0.0)

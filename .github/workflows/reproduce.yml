@@ -23,7 +23,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           dependencies: '"hard"'
-          extra-packages: any::sessioninfo
+          extra-packages: any::sessioninfo, any::testthat
 
       - uses: actions/setup-python@v5
         with:
@@ -31,6 +31,9 @@ jobs:
 
       - name: Run full pipeline
         run: python scripts/run_all.py
+
+      - name: Test claims against regenerated results
+        run: Rscript tests/run_tests.R
 
       - name: Record session info
         run: Rscript -e 'sessioninfo::session_info()'

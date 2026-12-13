@@ -14,3 +14,9 @@ python3 scripts/run_all.py
 
 * Simulated paired RNA/protein panel: 120 samples, random responder labels, Gaussian noise (seed 42), with deliberate class overlap so the leave-one-out and permutation-null results are informative.
 * `bioconductor_se_used` in `results/polyglot_omics_summary.csv` records whether the `SummarizedExperiment` container was built on the run.
+
+## Tests
+
+`tests/testthat/` checks the claims in this README against the regenerated `results/`: models beat their baselines, error-rate and uncertainty summaries are valid, and summary tables agree with the detailed tables they come from. CI runs these tests after every full pipeline run.
+
+    Rscript tests/run_tests.R
