@@ -37,16 +37,16 @@ summary_df <- data.frame(
 )
 utils::write.csv(summary_df, "results/polyglot_omics_summary.csv", row.names = FALSE)
 
-p <- ggplot(df, aes(x = sample_id, y = loo_pred_prob, color = cohort_arm)) +
+p <- ggplot(df, aes(x = reorder(sample_id, loo_pred_prob), y = loo_pred_prob, color = cohort_arm)) +
   geom_point(size = 2.5) +
   geom_hline(yintercept = 0.5, linetype = "dashed", color = "grey50") +
   labs(
     title = "Polyglot SQL -> Bioconductor/R LOO Biomarker Predictions",
-    x = "Sample ID",
+    x = "Samples (ordered by predicted probability)",
     y = "LOO Predicted Responder Probability",
     color = "Cohort Arm"
   ) +
   theme_minimal(base_size = 11) +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())
 
 ggsave("results/polyglot_omics_loo_plot.png", plot = p, width = 8.0, height = 4.6, dpi = 300)

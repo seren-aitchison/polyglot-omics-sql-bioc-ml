@@ -1,2 +1,2 @@
 "n_samples","bioconductor_se_used","loo_accuracy"
-30,FALSE,1
+120,TRUE,0.7

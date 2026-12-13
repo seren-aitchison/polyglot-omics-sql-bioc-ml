@@ -1,2 +1,2 @@
 "n_samples","observed_loo_accuracy","null_mean_accuracy","null_sd_accuracy","permutation_p_value"
-30,1,0.469,0.1706,0.0099
+120,0.7,0.4788,0.073,0.0099
