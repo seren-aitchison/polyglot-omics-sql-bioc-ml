@@ -1,5 +1,7 @@
 # Polyglot Omics Pipeline: SQL + Bioconductor + R
 
+[![Reproduce pipeline](https://github.com/seren-aitchison/polyglot-omics-sql-bioc-ml/actions/workflows/reproduce.yml/badge.svg)](https://github.com/seren-aitchison/polyglot-omics-sql-bioc-ml/actions/workflows/reproduce.yml)
+
 End-to-end polyglot workflow combining **SQL** cohort/assay joins, **Bioconductor (`SummarizedExperiment`)** biological container checks, and **R** leave-one-out biomarker modeling.
 
 ```bash
